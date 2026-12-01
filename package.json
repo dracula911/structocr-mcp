@@ -1,6 +1,6 @@
 {
   "name": "structocr-mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "mcpName": "io.github.dracula911/structocr-mcp",
   "description": "Official StructOCR MCP server for Claude, Cursor, and AI agents: US/Canada driver license front+back PDF417 verification, PDF table extraction, image-to-excel, passports, visas, proof of address, health cards, vehicle registrations, invoices, and bills of lading.",
   "type": "module",

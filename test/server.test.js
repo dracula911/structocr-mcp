@@ -321,3 +321,17 @@ test('stdio binary completes full MCP handshake and tool call', async () => {
     await client.close();
   }
 });
+
+test('server.json matches package.json version, mcpName, and MCP Registry schema limits', () => {
+  const pkgPath = fileURLToPath(new URL('../package.json', import.meta.url));
+  const serverPath = fileURLToPath(new URL('../server.json', import.meta.url));
+  const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
+  const serverManifest = JSON.parse(fs.readFileSync(serverPath, 'utf8'));
+
+  assert.equal(serverManifest.name, pkg.mcpName);
+  assert.equal(serverManifest.version, pkg.version);
+  assert.equal(serverManifest.packages[0].identifier, pkg.name);
+  assert.equal(serverManifest.packages[0].version, pkg.version);
+  assert.ok(serverManifest.description.length >= 1 && serverManifest.description.length <= 100);
+  assert.equal(serverManifest.packages[0].transport.type, 'stdio');
+});

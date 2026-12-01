@@ -2,18 +2,28 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.dracula911/structocr-mcp",
   "title": "StructOCR",
-  "description": "Structured OCR & ID Verification MCP server: driver license front+back PDF417 verify, PDF table extraction, image-to-excel, passports, invoices, and 22 document endpoints.",
-  "websiteUrl": "https://structocr.com/developers",
+  "description": "Structured OCR & ID verification MCP: driver license PDF417 verify, PDF tables, 22 endpoints.",
+  "websiteUrl": "https://structocr.com/developers/mcp",
+  "icons": [
+    {
+      "src": "https://structocr.com/logo.png",
+      "mimeType": "image/png",
+      "sizes": ["96x96"]
+    }
+  ],
   "repository": {
     "url": "https://github.com/dracula911/structocr-mcp",
-    "source": "github"
+    "source": "github",
+    "id": "1478914250"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "packages": [
     {
       "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "structocr-mcp",
-      "version": "1.0.0",
+      "version": "1.0.1",
+      "runtimeHint": "npx",
       "transport": {
         "type": "stdio"
       },

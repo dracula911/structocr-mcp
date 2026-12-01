@@ -1,17 +1,14 @@
-# Publishes to npm when a GitHub release is published. The release tag must
-# match package.json (e.g. tag v1.0.0 for "version": "1.0.0").
-# Uses npm Trusted Publishing, so no npm token is stored in GitHub: on
-# npmjs.com, package structocr-mcp -> Settings -> Trusted Publisher, choose
-# GitHub Actions with owner dracula911, repository structocr-mcp and workflow
-# publish.yml.
-name: Publish to npm
+# Publishes structocr-mcp to npm (Trusted Publishing) and the official MCP
+# Registry (GitHub OIDC) when a GitHub release is published.
+# The release tag must match package.json and server.json (e.g. v1.0.1).
+name: Publish to npm & MCP Registry
 
 on:
   release:
     types: [published]
 
 jobs:
-  publish:
+  publish-npm:
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -24,14 +21,61 @@ jobs:
       # Trusted Publishing needs npm 11.5.1 or later and must not use a dummy
       # NODE_AUTH_TOKEN from setup-node's registry-url .npmrc.
       - run: npm install -g npm@11
-      - name: Check the tag matches the package version
+      - name: Check tag matches package.json and server.json versions
         run: |
           version=$(node -p "require('./package.json').version")
+          server_version=$(node -p "require('./server.json').version")
+          pkg_version=$(node -p "require('./server.json').packages[0].version")
           tag="${GITHUB_REF_NAME#v}"
-          if [ "$version" != "$tag" ]; then
-            echo "Release tag $GITHUB_REF_NAME does not match version $version" >&2
+          if [ "$version" != "$tag" ] || [ "$server_version" != "$tag" ] || [ "$pkg_version" != "$tag" ]; then
+            echo "Version mismatch: tag=$tag package.json=$version server.json=$server_version packages[0]=$pkg_version" >&2
             exit 1
           fi
       - run: npm ci
       # prepublishOnly runs npm test before publishing.
       - run: npm publish
+
+  publish-mcp-registry:
+    needs: publish-npm
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.21
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for published npm version metadata to propagate
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          for attempt in $(seq 1 18); do
+            if curl -fsSL "https://registry.npmjs.org/structocr-mcp/${version}" | grep -q '"mcpName":"io.github.dracula911/structocr-mcp"'; then
+              echo "npm metadata live for structocr-mcp@${version}"
+              exit 0
+            fi
+            echo "Waiting for npm metadata (attempt ${attempt}/18)..."
+            sleep 5
+          done
+          echo "Timed out waiting for structocr-mcp@${version} on registry.npmjs.org" >&2
+          exit 1
+      - name: Install cosign
+        uses: sigstore/cosign-installer@v3
+      - name: Download and verify mcp-publisher
+        run: |
+          set -euo pipefail
+          archive="mcp-publisher_linux_amd64.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --output "$archive" "${base_url}/${archive}"
+          curl --fail --location --silent --show-error --output "${archive}.sigstore.json" "${base_url}/${archive}.sigstore.json"
+          cosign verify-blob \
+            --bundle "${archive}.sigstore.json" \
+            --certificate-identity-regexp "https://github.com/modelcontextprotocol/registry/.github/workflows/.*" \
+            --certificate-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar -xzf "$archive"
+          chmod +x ./mcp-publisher
+      - name: Login to MCP Registry via GitHub OIDC
+        run: ./mcp-publisher login github-oidc
+      - name: Publish server.json to official MCP Registry
+        run: ./mcp-publisher publish

@@ -1,6 +1,10 @@
 # StructOCR MCP Server
 
-Official [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server for the [StructOCR API](https://structocr.com/developers?utm_source=npm&utm_medium=readme&utm_campaign=mcp).
+[![npm version](https://img.shields.io/npm/v/structocr-mcp.svg)](https://www.npmjs.com/package/structocr-mcp)
+[![CI](https://github.com/dracula911/structocr-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/dracula911/structocr-mcp/actions/workflows/ci.yml)
+[![MCP Docs](https://img.shields.io/badge/docs-structocr.com%2Fdevelopers%2Fmcp-10b981)](https://structocr.com/developers/mcp?utm_source=npm&utm_medium=readme&utm_campaign=mcp)
+
+Official [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server for the [StructOCR API](https://structocr.com/developers/mcp?utm_source=npm&utm_medium=readme&utm_campaign=mcp).
 
 Give Claude Desktop, Cursor, Claude Code, VS Code, Windsurf, and any MCP-compatible AI agent direct access to **22 structured OCR & verification endpoints** — spanning identity & KYC (US/Canadian front+back driver license verification, PDF417 barcodes, driver licenses, passports, travel visas, proof of address, national IDs, health insurance cards), general documents (multi-page PDF table/JSON extraction, Image to Excel), vehicles & insurance (VIN, VIN Pro vehicle decode, license plates, vehicle registrations including Saudi Istimara & UAE Mulkiya, auto insurance cards), finance (multi-page PDF invoices, receipts), and logistics (bills of lading, shipping containers, weighbridge tickets, ATM cassettes, boat HINs). One tool call per document, zero template training, pay-as-you-go credits that never expire.
 
