@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
@@ -283,7 +284,7 @@ test('scan_document dispatches all 19 document types and receipt options accurat
 });
 
 test('CLI supports --version and --help flags', () => {
-  const binPath = path.resolve(import.meta.dirname, '../bin/structocr-mcp.js');
+  const binPath = fileURLToPath(new URL('../bin/structocr-mcp.js', import.meta.url));
   const versionOut = execFileSync(process.execPath, [binPath, '--version'], { encoding: 'utf8' });
   assert.equal(versionOut.trim(), `${SERVER_NAME} ${SERVER_VERSION}`);
 
@@ -293,7 +294,7 @@ test('CLI supports --version and --help flags', () => {
 });
 
 test('stdio binary completes full MCP handshake and tool call', async () => {
-  const binPath = path.resolve(import.meta.dirname, '../bin/structocr-mcp.js');
+  const binPath = fileURLToPath(new URL('../bin/structocr-mcp.js', import.meta.url));
   const transport = new StdioClientTransport({
     command: process.execPath,
     args: [binPath],
