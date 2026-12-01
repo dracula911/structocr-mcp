@@ -1,0 +1,42 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.dracula911/structocr-mcp",
+  "title": "StructOCR",
+  "description": "Structured OCR & ID Verification MCP server: driver license front+back PDF417 verify, PDF table extraction, image-to-excel, passports, invoices, and 22 document endpoints.",
+  "websiteUrl": "https://structocr.com/developers",
+  "repository": {
+    "url": "https://github.com/dracula911/structocr-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "structocr-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "STRUCTOCR_API_KEY",
+          "description": "Your StructOCR API key from https://structocr.com/dashboard/api-keys (200 permanent free credits on signup).",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "STRUCTOCR_BASE_URL",
+          "description": "Optional API base URL override (defaults to https://api.structocr.com/v1).",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "STRUCTOCR_TIMEOUT_MS",
+          "description": "Optional HTTP timeout in milliseconds (defaults to 60000).",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

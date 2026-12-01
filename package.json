@@ -1,0 +1,76 @@
+{
+  "name": "structocr-mcp",
+  "version": "1.0.0",
+  "mcpName": "io.github.dracula911/structocr-mcp",
+  "description": "Official StructOCR MCP server for Claude, Cursor, and AI agents: US/Canada driver license front+back PDF417 verification, PDF table extraction, image-to-excel, passports, visas, proof of address, health cards, vehicle registrations, invoices, and bills of lading.",
+  "type": "module",
+  "main": "src/server.js",
+  "bin": {
+    "structocr-mcp": "./bin/structocr-mcp.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "homepage": "https://structocr.com",
+  "scripts": {
+    "start": "node ./bin/structocr-mcp.js",
+    "test": "node --test test/*.test.js",
+    "prepublishOnly": "npm test"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "ocr",
+    "structocr",
+    "driver-license-verification",
+    "pdf417",
+    "aamva",
+    "pdf-table-extraction",
+    "pdf-to-json",
+    "image-to-excel",
+    "passport-ocr",
+    "mrz-reader",
+    "kyc",
+    "id-card-scanner",
+    "driver-license-ocr",
+    "heic-ocr",
+    "zero-data-retention",
+    "invoice-ocr",
+    "receipt-ocr",
+    "vehicle-registration-ocr",
+    "auto-insurance-ocr",
+    "health-card-ocr",
+    "proof-of-address-ocr",
+    "visa-ocr",
+    "bill-of-lading-ocr",
+    "vin-ocr",
+    "claude-desktop",
+    "cursor"
+  ],
+  "author": "StructOCR Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dracula911/structocr-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dracula911/structocr-mcp/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "structocr": "^1.11.0",
+    "zod": "^3.25.76"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
