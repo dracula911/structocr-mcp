@@ -1,14 +1,17 @@
 # Publishes structocr-mcp to npm (Trusted Publishing) and the official MCP
 # Registry (GitHub OIDC) when a GitHub release is published.
-# The release tag must match package.json and server.json (e.g. v1.0.1).
+# Also supports manual workflow_dispatch to (re-)publish the current server.json
+# version to the official MCP Registry without re-publishing to npm.
 name: Publish to npm & MCP Registry
 
 on:
   release:
     types: [published]
+  workflow_dispatch:
 
 jobs:
   publish-npm:
+    if: github.event_name == 'release'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -37,6 +40,7 @@ jobs:
 
   publish-mcp-registry:
     needs: publish-npm
+    if: always() && (needs.publish-npm.result == 'success' || (github.event_name == 'workflow_dispatch' && needs.publish-npm.result == 'skipped'))
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -48,7 +52,7 @@ jobs:
       - name: Wait for published npm version metadata to propagate
         run: |
           set -euo pipefail
-          version="${GITHUB_REF_NAME#v}"
+          version=$(node -p "require('./server.json').version")
           for attempt in $(seq 1 18); do
             if curl -fsSL "https://registry.npmjs.org/structocr-mcp/${version}" | grep -q '"mcpName":"io.github.dracula911/structocr-mcp"'; then
               echo "npm metadata live for structocr-mcp@${version}"
@@ -71,7 +75,7 @@ jobs:
           cosign verify-blob \
             --bundle "${archive}.sigstore.json" \
             --certificate-identity-regexp "https://github.com/modelcontextprotocol/registry/.github/workflows/.*" \
-            --certificate-issuer "https://token.actions.githubusercontent.com" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
             "$archive"
           tar -xzf "$archive"
           chmod +x ./mcp-publisher
