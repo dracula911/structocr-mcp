@@ -14,7 +14,16 @@ Give Claude Desktop, Cursor, Claude Code, VS Code, Windsurf, and any MCP-compati
 2. Copy your key from **API Keys** in the dashboard.
 3. Optionally test any endpoint on a sample document in the [Playground](https://structocr.com/dashboard/playground?utm_source=npm&utm_medium=readme&utm_campaign=mcp) before connecting your agent.
 
-After the free credits, packs start at $5 for 500 credits ($0.0058–$0.01/credit). There is no monthly subscription and credits never expire. See [pricing](https://structocr.com/pricing?utm_source=npm&utm_medium=readme&utm_campaign=mcp).
+After the free credits, packs start at **$5 for 500 credits** down to **$99 for 17,000 credits** (`$0.00582–$0.0100/credit`), with **$0 monthly subscription** and non-expiring credits. Failed requests, failed PDF pages, and unreadable HTTP 422 barcodes are automatically refunded.
+
+| Tier | Credits | Cost / Scan (Pro – Mini) | Cost / 1,000 Scans (USD) | Covered Endpoints |
+| --- | --- | --- | --- | --- |
+| Standard | 1 | $0.0058 – $0.0100 | **$5.82 – $10.00** | Standard Receipt, VIN, Container (ISO 6346), License Plate, Marine HIN, ATM Cassette |
+| Advanced | 2 | $0.0116 – $0.0200 | **$11.65 – $20.00** | PDF Extract (per page, Zero Retention), Image to Excel (Zero Retention), Passport, National ID, Driver License, PDF417 (Zero Retention), Health Card, Visa, Proof of Address, Vehicle Registration, Auto Insurance, Weighbridge, VIN Pro, Enhanced Receipt |
+| Complex | 3 | $0.0175 – $0.0300 | **$17.47 – $30.00** | Multi-Page PDF Invoice (up to 5 pages), Bill of Lading |
+| Verification | 4 | $0.0233 – $0.0400 | **$23.29 – $40.00** | US/Canada Driver License Front + Back PDF417 Verify (Zero Retention) |
+
+See [full pricing & comparisons](https://structocr.com/pricing?utm_source=npm&utm_medium=readme&utm_campaign=mcp).
 
 ## Supported documents & endpoints
 
