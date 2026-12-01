@@ -94,9 +94,9 @@ export function createStructOcrMcpServer(options = {}) {
           .number()
           .int()
           .min(1)
-          .max(150)
+          .max(120)
           .optional()
-          .describe('Optional minimum age threshold to verify (e.g. 18 or 21).'),
+          .describe('Optional minimum age threshold to verify (1-120, e.g. 18 or 21).'),
       },
       annotations: {
         readOnlyHint: true,
@@ -131,9 +131,9 @@ export function createStructOcrMcpServer(options = {}) {
           .min(1)
           .describe('Local file path, base64 string, or data URL of the PDF or document image (PDF/JPG/PNG/WebP, max 10 MB).'),
         mode: z
-          .enum(['auto', 'tables', 'kv', 'full'])
+          .enum(['auto', 'tables', 'json'])
           .optional()
-          .describe('Extraction mode: "auto" (default), "tables", "kv", or "full".'),
+          .describe('Extraction mode: "auto" (tables + key-values, default), "tables" (spreadsheet tables), or "json" (key-value/schema extraction).'),
         pages: z
           .string()
           .min(1)
@@ -184,9 +184,9 @@ export function createStructOcrMcpServer(options = {}) {
           .min(1)
           .describe('Local file path, base64 string, or data URL of the table image or PDF (JPG/PNG/WebP/PDF, max 10 MB).'),
         mode: z
-          .enum(['tables', 'auto', 'kv', 'full'])
+          .enum(['tables', 'auto', 'json'])
           .optional()
-          .describe('Extraction mode (defaults to "tables").'),
+          .describe('Extraction mode: "tables" (default), "auto", or "json".'),
         pages: z
           .string()
           .min(1)
